@@ -28,10 +28,26 @@ TWILIO_ACCOUNT_SID=
 TWILIO_AUTH_TOKEN=
 TWILIO_WEBHOOK_BASE_URL=
 
-# Email
-SEND_EMAIL_WEBHOOK=
+# Email (SMTP; replaces the n8n SEND_EMAIL_WEBHOOK)
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USERNAME=
+SMTP_PASSWORD=
+SMTP_USE_SSL=false
 FROM_EMAIL=
-FROM_NAME=
+FROM_NAME=PolyDial
+SUPPORT_URL=
+
+# Social sign-in (leave a pair blank to hide that button)
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+LINKEDIN_CLIENT_ID=
+LINKEDIN_CLIENT_SECRET=
+MICROSOFT_CLIENT_ID=
+MICROSOFT_CLIENT_SECRET=
+MICROSOFT_TENANT=common
+# Portals allowed to receive the sign-in redirect (comma separated)
+OAUTH_REDIRECT_ORIGINS=https://admin.polydial.com,https://restaurant.polydial.com
 
 FRONTEND_URL=
 
@@ -77,10 +93,26 @@ TWILIO_ACCOUNT_SID=
 TWILIO_AUTH_TOKEN=
 TWILIO_WEBHOOK_BASE_URL=
 
-# Email
-SEND_EMAIL_WEBHOOK=
+# Email (SMTP; replaces the n8n SEND_EMAIL_WEBHOOK)
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USERNAME=
+SMTP_PASSWORD=
+SMTP_USE_SSL=false
 FROM_EMAIL=
-FROM_NAME=
+FROM_NAME=PolyDial
+SUPPORT_URL=
+
+# Social sign-in (leave a pair blank to hide that button)
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+LINKEDIN_CLIENT_ID=
+LINKEDIN_CLIENT_SECRET=
+MICROSOFT_CLIENT_ID=
+MICROSOFT_CLIENT_SECRET=
+MICROSOFT_TENANT=common
+# Portals allowed to receive the sign-in redirect (comma separated)
+OAUTH_REDIRECT_ORIGINS=https://admin.polydial.com,https://restaurant.polydial.com
 
 FRONTEND_URL=
 
