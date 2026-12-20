@@ -1,5 +1,6 @@
+import os
 from inspect import signature
-from .n8n_email_client import EmailClient
+from .email_client import EmailClient
 from .email_message import EmailMessage  # has methods like user_signed_up(), email_verification(), etc.
 
 def send_email_notification(trigger_event: str, to: str, **kwargs):
@@ -8,7 +9,10 @@ def send_email_notification(trigger_event: str, to: str, **kwargs):
     and send the resulting email.
     """
     email_client = EmailClient()
-    notification = EmailMessage()
+    notification = EmailMessage(
+        business_name=os.getenv("FROM_NAME") or "PolyDial",
+        support_url=os.getenv("SUPPORT_URL") or "https://polydial.com",
+    )
 
     # find the method by name
     if not hasattr(notification, trigger_event):

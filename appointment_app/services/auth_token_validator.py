@@ -17,6 +17,10 @@ def verify_bearer_token(request):
             algorithms=["HS256"],   # Or ["RS256"] if using public/private keys
             options={"require": ["exp"]}  # Make sure exp is present
         )
+        # Single-purpose tokens (email verification, password reset, OAuth state)
+        # must never work as a session token on the rest of the API.
+        if payload.get("purpose"):
+            return None, "Invalid token: not a session token"
         return payload, None  # Valid token
     except ExpiredSignatureError:
         return None, "Token has expired"
@@ -48,3 +52,28 @@ def generate_clover_jwt_token(business_id, validity=86400): # -8640000
     }
     token =  jwt.encode(payload, SECRET_KEY, algorithm='HS256')
     return token
+
+
+def generate_purpose_token(purpose, claims, validity):
+    """Sign a short-lived, single-purpose token (e.g. 'verify_email', 'reset_password', 'oauth_state').
+
+    These carry a `purpose` claim, so verify_bearer_token() rejects them as session tokens.
+    """
+    now = int(time.time())
+    payload = {**claims, 'purpose': purpose, 'iat': now, 'exp': now + validity}
+    return jwt.encode(payload, SECRET_KEY, algorithm='HS256')
+
+
+def decode_purpose_token(token, purpose):
+    """Return (payload, error) for a token that must carry the given purpose."""
+    if not token:
+        return None, "Missing token"
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=["HS256"], options={"require": ["exp"]})
+    except ExpiredSignatureError:
+        return None, "This link has expired"
+    except InvalidTokenError:
+        return None, "This link is invalid"
+    if payload.get('purpose') != purpose:
+        return None, "This link is invalid"
+    return payload, None

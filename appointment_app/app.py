@@ -35,7 +35,7 @@ def create_app(config_dict=None):
     from appointment_app.routes.call_conversation import bp as call_conversation_bp
     from appointment_app.routes.translations import bp as translations_bp
     from appointment_app.routes.languages import bp as languages_bp
-    from appointment_app.routes.user import bp as user_bp
+    from appointment_app.routes.auth import bp as auth_bp
     from appointment_app.routes.business_hours import bp as business_hours_bp
     from appointment_app.routes.onboarding import bp as onboarding_bp
     from appointment_app.routes.restaurants import bp as restaurants_bp
@@ -68,7 +68,7 @@ def create_app(config_dict=None):
     app.register_blueprint(languages_bp)
     app.register_blueprint(business_hours_bp, url_prefix='/api')
     app.register_blueprint(twilio_bp)  # URL prefix is defined in the Blueprint
-    app.register_blueprint(user_bp, url_prefix='/api/auth')
+    app.register_blueprint(auth_bp, url_prefix='/api/auth')
     app.register_blueprint(stripe_bp)  # Stripe webhook and payment endpoints
     app.register_blueprint(subscription_bp, url_prefix='/api/subscriptions')  # Subscription plan endpoints
     app.register_blueprint(premium_numbers_bp, url_prefix='/api')  # Premium numbers endpoints
